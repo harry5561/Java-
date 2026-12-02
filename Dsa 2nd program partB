@@ -1,0 +1,176 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct Student
+{
+char usn[20];
+char name[50];
+int semester;
+char department[30];
+struct Student *next;
+};
+struct Student *head = NULL;
+struct Student* createNode()
+{
+struct Student *newNode;
+newNode = (struct Student*)malloc(sizeof(struct Student));
+if (newNode == NULL)
+{
+printf("Memory allocation failed!\n");
+exit(1);
+}
+printf("Enter USN: ");
+scanf("%19s", newNode->usn);
+printf("Enter Name: ");
+scanf(" %49[^\n]", newNode->name);
+printf("Enter Semester (1-8): ");
+scanf("%d", &newNode->semester);
+printf("Enter Department: ");
+scanf(" %29[^\n]", newNode->department);
+if (newNode->semester < 1 || newNode->semester > 8)
+{
+printf("Invalid semester!\n");
+free(newNode);
+return NULL;
+}
+newNode->next = NULL;
+return newNode;
+}
+void createList()
+{
+int n, i;
+struct Student *newNode, *temp;
+printf("Enter number of students: ");
+scanf("%d", &n);
+for (i = 0; i < n; i++)
+{
+printf("\nEnter details of student %d:\n", i + 1);
+newNode = createNode();
+if (newNode == NULL)
+continue;
+if (head == NULL)
+{
+head = newNode;
+}
+else
+{
+temp = head;
+while (temp->next != NULL)
+{
+temp = temp->next;
+}
+temp->next = newNode;
+}
+}
+}
+void display()
+{
+struct Student *temp;
+if (head == NULL)
+{
+printf("\nList is empty!\n");
+return;
+}
+temp = head;
+printf("\n--- Student Records ---\n");
+while (temp != NULL)
+{
+printf("\nUSN : %s", temp->usn);
+printf("\nName : %s", temp->name);
+printf("\nSemester: %d", temp->semester);
+printf("\nDepartment: %s\n", temp->department);
+temp = temp->next;
+}
+}
+void displaySemester()
+{
+struct Student *temp;
+int sem, found = 0;
+printf("Enter semester (1-8): ");
+scanf("%d", &sem);
+if (sem < 1 || sem > 8)
+{
+printf("Invalid semester!\n");
+return;
+}
+temp = head;
+printf("\nStudents in Semester %d:\n", sem);
+while (temp != NULL)
+{
+if (temp->semester == sem)
+{
+printf("\nUSN : %s", temp->usn);
+printf("\nName : %s", temp->name);
+printf("\nSemester: %d", temp->semester);
+printf("\nDepartment: %s\n", temp->department);
+found = 1;
+}
+temp = temp->next;
+}
+if (found == 0)
+{
+printf("No students found in this semester.\n");
+}
+}
+// d. Insert new student after a given student's name
+void insertAfterName()
+{
+struct Student *temp, *newNode;
+char searchName[50];
+printf("Enter the student name after which to insert: ");
+scanf(" %49[^\n]", searchName);
+temp = head;
+while (temp != NULL && strcmp(temp->name, searchName) != 0)
+{
+temp = temp->next;
+}
+if (temp == NULL)
+{
+printf("Student not found!\n");
+return;
+}
+printf("\nEnter new student details:\n");
+newNode = createNode();
+if (newNode == NULL)
+return;
+newNode->next = temp->next;
+temp->next = newNode;
+printf("\nNew student inserted successfully!\n");
+}
+// Main function
+int main()
+{
+int choice;
+do
+{
+printf("\n===== STUDENT RECORD MANAGEMENT =====\n");
+printf("1. Create Student List\n");
+printf("2. View All Student Records\n");
+printf("3. Display Students by Semester\n");
+printf("4. Insert Student After Given Name\n");
+printf("5. Exit\n");
+printf("\nEnter your choice: ");
+scanf("%d", &choice);
+switch (choice)
+{
+case 1:
+createList();
+break;
+case 2:
+display();
+break;
+case 3:
+displaySemester();
+break;
+case 4:
+insertAfterName();
+break;
+case 5:
+printf("Exiting Program...\n");
+break;
+default:
+printf("Invalid choice! Try again.\n");
+}
+} while (choice != 5);
+return 0;
+}
