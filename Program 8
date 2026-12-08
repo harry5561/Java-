@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+class MyThread extends Thread {
+    MyThread(String name) {
+        super(name);
+    }
+
+    public void run() {
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Child Thread: " + i + " - " + Thread.currentThread().getName());
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter thread name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter number of times to print: ");
+        int n = sc.nextInt();
+
+        MyThread t = new MyThread(name);
+        t.start();
+
+        for (int i = 1; i <= n; i++) {
+            System.out.println("Main Thread: " + i + " - " + Thread.currentThread().getName());
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+
+        sc.close();
+    }
+}
