@@ -1,0 +1,16 @@
+cd
+cd d:
+mkdir gitprogram
+cd gitprogram
+git init
+echo "This is first line in my file">pgm.txt
+git add pgm.txt
+git commit -m "First commit in pgm file"
+cat pgm.txt
+echo "This is second line in  my file">>pgm.txt
+git add pgm.txt
+git commit -m "Second commit in pgm file"
+cat pgm.txt
+git log --oneline
+git revert HEAD
+cat pgm.txt
