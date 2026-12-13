@@ -1,0 +1,7 @@
+cd
+cd d:
+cd sudhakar
+git log master --oneline
+git show 28a733a
+git log -n 1 28a733a
+git log -n 1 --pretty=format:"%h - %an, %ar:%s" 28a733a
