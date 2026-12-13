@@ -1,0 +1,5 @@
+cd
+cd d:
+cd sudhakar
+git log -5
+git log -5 --oneline
