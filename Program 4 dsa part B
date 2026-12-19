@@ -1,0 +1,91 @@
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+int key;
+struct Node *left;
+struct Node *right;
+};
+struct Node* create(int key)
+{
+struct Node *p;
+p = (struct Node*)malloc(sizeof(struct Node));
+p->key = key;
+p->left = NULL;
+p->right = NULL;
+return p;
+}
+struct Node* insert(struct Node *root, int key)
+{
+if (root == NULL)
+return create(key);
+if (key < root->key)
+root->left = insert(root->left, key);
+else if (key > root->key)
+root->right = insert(root->right, key);
+return root;
+}
+void inorder(struct Node *root)
+{
+if (root != NULL)
+{
+inorder(root->left);
+printf("%d ", root->key);
+inorder(root->right);
+}
+}
+void search(struct Node *root, int key)
+{
+if (root == NULL)
+{
+printf("Key not found\n");
+return;
+}
+if (root->key == key)
+{
+printf("Key found\n");
+return;
+}
+if (key < root->key)
+search(root->left, key);
+else
+search(root->right, key);
+}
+int main()
+{
+struct Node *root = NULL;
+int choice, key;
+while (1)
+{
+printf("\n\n--- BINARY SEARCH TREE ---");
+printf("\n1. Insert");
+printf("\n2. Display");
+printf("\n3. Search");
+printf("\n4. Exit");
+printf("\nEnter choice: ");
+scanf("%d", &choice);
+switch (choice)
+{
+case 1:
+printf("Enter key: ");
+scanf("%d", &key);
+root = insert(root, key);
+printf("Key inserted successfully\n");
+break;
+case 2:
+printf("Tree elements: ");
+inorder(root);
+printf("\n");
+break;
+case 3:
+printf("Enter key to search: ");
+scanf("%d", &key);
+search(root, key);
+break;
+case 4:
+exit(0);
+default:
+printf("Invalid choice\n");
+}
+}
+return 0;
+}
