@@ -1,0 +1,131 @@
+#include <stdio.h>
+#include <string.h>
+#define SIZE 10
+struct employee
+{
+int empno;
+char name[20];
+char desig[20];
+char dept[20];
+int used;
+};
+struct employee ht[SIZE];
+int hash(int empno)
+{
+return empno % SIZE;
+}
+void add()
+{
+struct employee e;
+int i, index;
+printf("Enter Emp No: ");
+scanf("%d", &e.empno);
+printf("Enter Name: ");
+scanf("%s", e.name);
+printf("Enter Designation: ");
+scanf("%s", e.desig);
+printf("Enter Department: ");
+scanf("%s", e.dept);
+index = hash(e.empno);
+i = index;
+while (ht[i].used == 1)
+{
+i = (i + 1) % SIZE;
+if (i == index)
+{
+printf("Hash table is full\n");
+return;
+}
+}
+ht[i] = e;
+ht[i].used = 1;
+printf("Employee added at index %d\n", i);
+}
+void search()
+{
+int empno, i, index;
+printf("Enter Emp No to search: ");
+scanf("%d", &empno);
+index = hash(empno);
+i = index;
+while (ht[i].used == 1)
+{
+if (ht[i].empno == empno)
+{
+printf("\nEmployee Found\n");
+printf("Emp No: %d\n", ht[i].empno);
+printf("Name: %s\n", ht[i].name);
+printf("Designation: %s\n", ht[i].desig);
+printf("Department: %s\n", ht[i].dept);
+return;
+}
+i = (i + 1) % SIZE;
+if (i == index)
+break;
+}
+printf("Employee not found\n");
+}
+void delete()
+{
+int empno, i, index;
+printf("Enter Emp No to delete: ");
+scanf("%d", &empno);
+index = hash(empno);
+i = index;
+while (ht[i].used == 1)
+{
+if (ht[i].empno == empno)
+{
+ht[i].used = 0;
+printf("Employee deleted\n");
+return;
+}
+i = (i + 1) % SIZE;
+if (i == index)
+break;
+}
+printf("Employee not found\n");
+}
+void display()
+{
+char dept[20];
+int i, found = 0;
+printf("Enter Department: ");
+scanf("%s", dept);
+printf("\nEmployees in %s department:\n", dept);
+for (i = 0; i < SIZE; i++)
+{
+if (ht[i].used == 1 && strcmp(ht[i].dept, dept) == 0)
+{
+printf("%d %s %s %s\n", ht[i].empno, ht[i].name, ht[i].desig, ht[i].dept);
+found = 1;
+}
+}
+if (found == 0)
+printf("No employees found\n");
+}
+int main()
+{
+int choice, i;
+for (i = 0; i < SIZE; i++)
+ht[i].used = 0;
+while (1)
+{
+printf("\n1. Add Employee");
+printf("\n2. Search Employee");
+printf("\n3. Delete Employee");
+printf("\n4. Display by Department");
+printf("\n5. Exit");
+printf("\nEnter choice: ");
+scanf("%d", &choice);
+switch (choice)
+{
+case 1: add(); break;
+case 2: search(); break;
+case 3: delete(); break;
+case 4: display(); break;
+case 5: return 0;
+default: printf("Invalid choice\n");
+}
+}
+}
